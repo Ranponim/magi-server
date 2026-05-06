@@ -1,0 +1,17 @@
+services:
+  mcp-magi:
+    build: .
+    container_name: mcp-magi-system
+    ports:
+      - "8000:8000"   # FastAPI (proofread_server.py) - /health, /proofread
+      - "8001:8001"   # MCP SSE server (mcp_server.py) - MCP 도구
+    env_file:
+      - .env
+    environment:
+      - MCP_TRANSPORT=sse
+    volumes:
+      - ./scripts:/app/scripts
+      - ./references:/app/references
+      - ./prompts:/app/prompts
+      - ./docs:/app/docs
+    restart: always

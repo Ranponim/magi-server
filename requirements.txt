@@ -1,0 +1,15 @@
+# MAGI Proofreading Server 의존성
+lxml
+python-multipart
+
+# LLM API (DashScope / OpenAI 호환)
+openai
+
+# FastAPI 서버
+fastapi
+uvicorn[standard]
+httpx
+
+# MCP 서버
+mcp[server]
+python-dotenv
